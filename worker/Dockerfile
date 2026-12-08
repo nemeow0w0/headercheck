@@ -3,9 +3,14 @@ FROM golang:1.27.4-alpine3.23 AS builder
 WORKDIR /app
 
 COPY go.mod ./
-COPY go.sum ./
 RUN go mod download
 
 COPY main.go ./
+RUN CGO_ENABLED=0 go build -o /out/worker .
 
-EXPOSE 
+
+FROM gcr.io/distroless/static-debian13:nonroot
+
+COPY --from=builder /out/worker /worker
+USER 65532:65532
+ENTRYPOINT [ "/worker" ]
