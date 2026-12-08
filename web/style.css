@@ -1,0 +1,66 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f6f7f9;
+  color: #1d232b;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.muted { color: #66707c; }
+form { display: flex; gap: 8px; }
+input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #c8ced6;
+  border-radius: 6px;
+  font-size: 16px;
+}
+button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #1f6feb;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+}
+.grade {
+  display: inline-block;
+  width: 64px;
+  height: 64px;
+  line-height: 64px;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  background: #66707c;
+}
+.grade-A { background: #1a7f37; }
+.grade-B { background: #4c9a2a; }
+.grade-C { background: #bf8700; }
+.grade-D { background: #d1590b; }
+.grade-F { background: #cf222e; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 14px;
+}
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid #e3e6ea;
+  text-align: left;
+  word-break: break-all;
+}
+.pass { color: #1a7f37; }
+.fail { color: #cf222e; }

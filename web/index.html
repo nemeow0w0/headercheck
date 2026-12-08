@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>headercheck</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>headercheck</h1>
+    <p class="muted">Grade a website's security headers and TLS certificate.</p>
+
+    <form id="scan-form">
+      <input id="url" type="url" placeholder="https://example.com" required>
+      <button type="submit">Check</button>
+    </form>
+    <p id="message" class="muted"></p>
+
+    <section id="report" hidden>
+      <div class="summary">
+        <span id="grade" class="grade"></span>
+        <div>
+          <div id="report-url"></div>
+          <div id="report-score" class="muted"></div>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Check</th><th>Points</th><th>Detail</th></tr></thead>
+        <tbody id="checks"></tbody>
+      </table>
+    </section>
+
+    <h2>Recent scans</h2>
+    <table>
+      <thead><tr><th>#</th><th>URL</th><th>Status</th><th>Grade</th></tr></thead>
+      <tbody id="recent"></tbody>
+    </table>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
