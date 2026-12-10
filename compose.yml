@@ -32,6 +32,16 @@ services:
       interval: 5s
       retries: 5
 
+  worker:
+    build: ./worker
+    image: headercheck-worker
+    environment:
+      API_URL: "http://api:8000"
+      WORKER_TOKEN: ${WORKER_TOKEN:?set WORKER_TOKEN in .env}
+    depends_on:
+      api:
+        condition: service_healthy
+
 
 
 volumes:
