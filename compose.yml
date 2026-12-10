@@ -1,0 +1,38 @@
+services:
+  api:
+    build: ./api
+    image: headercheck-api
+    environment:
+      PGHOST: db
+      PGUSER: headercheck
+      PGPASSWORD: ${PG_PASS:?set PG_PASS in .env}
+      PGDATABASE: headercheck
+      WORKER_TOKEN: ${WORKER_TOKEN:?set WORKER_TOKEN in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8087:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 30s
+      retries: 5
+  
+
+  db:
+    image: postgres:18.7-alpine3.24
+    environment:
+      POSTGRES_USER: headercheck
+      POSTGRES_PASSWORD: ${PG_PASS}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U headercheck"]
+      interval: 5s
+      retries: 5
+
+
+
+volumes:
+  pgdata:
