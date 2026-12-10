@@ -16,6 +16,9 @@ services:
       interval: 5s
       timeout: 30s
       retries: 5
+    networks:
+      - frontend
+      - backend
   
 
   db:
@@ -29,6 +32,8 @@ services:
       test: ["CMD-SHELL","pg_isready -U headercheck"]
       interval: 5s
       retries: 5
+    networks:
+      - backend
 
   worker:
     build: ./worker
@@ -39,6 +44,8 @@ services:
     depends_on:
       api:
         condition: service_healthy
+    networks:
+      - frontend
 
   web:
     build: ./web
@@ -53,7 +60,14 @@ services:
       interval: 5s
       timeout: 30s
       retries: 5
+    networks:
+      - frontend
 
 
 volumes:
   pgdata:
+
+networks:
+  frontend:
+  backend:
+    internal: true
