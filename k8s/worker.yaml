@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: headercheck
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: ghcr.io/nemeow0w0/headercheck-worker@sha256:8c602e5ae228c51623062072c9246a0f66546f8f308f8a90c6f06dc9575249d6  # gitleaks:allow
+          env:
+            - name: API_URL
+              value: http://api:8000
+            - name: WORKER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: headercheck
+                  key: WORKER_TOKEN 
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
