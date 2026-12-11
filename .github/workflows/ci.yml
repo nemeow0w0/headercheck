@@ -1,0 +1,60 @@
+name: CI 
+
+on:
+    push:
+        branches: [ main ]
+        paths-ignore:
+            - '**/README.md'
+
+permissions:
+    contents: read
+    packages: write
+
+jobs:
+
+    secrets: 
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+              with:
+                fetch-depth: 0
+
+            - name: Gitleaks scan 
+              run: |
+                docker run --rm \
+                -v "$PWD:/repo:ro" \
+                ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+                git /repo --redact --verbose
+
+
+    build:
+        needs: secrets
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                service: [api, worker, web]
+        env:
+            IMAGE: ghcr.io/nemeow0w0/headercheck-${{ matrix.service }}:${{ github.sha }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+            - name: Build 
+              run: docker build -t "$IMAGE" ./${{ matrix.service}}
+
+            - name: Trivy scan
+              run: |
+                docker run --rm \
+                -v /var/run/docker.sock:/var/run/docker.sock \
+                aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c image \
+                --severity HIGH,CRITICAL \
+                --exit-code 1 \
+                "$IMAGE" 
+
+            - name: Login to GHCR
+              env: 
+                GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+            - name: Push Image
+              run: docker push "$IMAGE" 
