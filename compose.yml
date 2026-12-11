@@ -8,6 +8,7 @@ services:
       PGPASSWORD: ${PG_PASS:?set PG_PASS in .env}
       PGDATABASE: headercheck
       WORKER_TOKEN: ${WORKER_TOKEN:?set WORKER_TOKEN in .env}
+      ALLOWED_PRIVATE_HOSTS: web 
     depends_on:
       db:
         condition: service_healthy
@@ -50,6 +51,7 @@ services:
     environment:
       API_URL: "http://api:8000"
       WORKER_TOKEN: ${WORKER_TOKEN:?set WORKER_TOKEN in .env}
+      ALLOWED_PRIVATE_HOSTS: web
     depends_on:
       api:
         condition: service_healthy
