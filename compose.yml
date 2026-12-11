@@ -19,6 +19,11 @@ services:
     networks:
       - frontend
       - backend
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
   
 
   db:
@@ -34,6 +39,8 @@ services:
       retries: 5
     networks:
       - backend
+    security_opt:
+      - no-new-privileges:true
 
   worker:
     build: ./worker
@@ -46,6 +53,11 @@ services:
         condition: service_healthy
     networks:
       - frontend
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
   web:
     build: ./web
@@ -62,6 +74,11 @@ services:
       retries: 5
     networks:
       - frontend
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
 
 volumes:
