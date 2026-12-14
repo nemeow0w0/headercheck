@@ -24,6 +24,8 @@ spec:
         - name: api
           image: ghcr.io/nemeow0w0/headercheck-api@sha256:c0b328a84619d456891cab0790dd6171f401e367bf20c13a0823183b87c2e845  # gitleaks:allow
           env:
+            - name: ALLOWED_PRIVATE_HOSTS
+              value: lab01.mshome.net
             - name: PGHOST
               value: db
             - name: PGUSER
