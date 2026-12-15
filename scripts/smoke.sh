@@ -27,7 +27,7 @@ check_hsts() {
     local url="$1"
     local headers
     headers=$(curl -sSI --max-time 5 --cacert "$CACERT" "$url") || true
-    if grep -qi 'strict-transport-security' <<< "$headers"; then
+    if grep -qi '^strict-transport-security:' <<< "$headers"; then
         echo "PASS: $url has Strict-Transport-Security"
         PASS_COUNT=$((PASS_COUNT + 1))
     else
